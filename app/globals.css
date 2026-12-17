@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #e2e4de;
+  --ink: #0d100e;
+  --night: #070908;
+  --chalk: #eef0e9;
+  --acid: #d8f24d;
+  --mute: #6c716a;
+  --line: rgba(13, 16, 14, 0.16);
+  --line-dark: rgba(238, 240, 233, 0.16);
+}
+
+@theme {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-night: var(--night);
+  --color-chalk: var(--chalk);
+  --color-acid: var(--acid);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-line-dark: var(--line-dark);
+
+  --text-caption: clamp(0.72rem, 0.68rem + 0.15vw, 0.82rem);
+  --text-body: clamp(0.95rem, 0.9rem + 0.2vw, 1.0625rem);
+  --text-lead: clamp(1.1rem, 1rem + 0.5vw, 1.45rem);
+  --text-heading: clamp(1.6rem, 1.1rem + 2.2vw, 3rem);
+  --text-hero: clamp(3.4rem, 1.6rem + 9vw, 11rem);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root {
+  --font-arabic: "Noto Naskh Arabic", "Segoe UI", "Geeza Pro", "Times New Roman", serif;
+}
+
+@utility text-caption { font-size: var(--text-caption); }
+@utility text-body { font-size: var(--text-body); }
+@utility text-lead { font-size: var(--text-lead); }
+@utility text-heading { font-size: var(--text-heading); line-height: 1.02; letter-spacing: -0.03em; }
+@utility text-hero { font-size: var(--text-hero); line-height: 0.82; letter-spacing: -0.05em; }
+
+/* the small uppercase tag that labels every block */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+@utility arabic {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+html {
+  background: var(--paper);
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--acid);
+  color: var(--ink);
+}
+
+/* the chart grid that the paper sections sit on */
+.grid-paper {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.rule {
+  border-top: 1px solid var(--line);
+}
+
+.rule-dark {
+  border-top: 1px solid var(--line-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
